@@ -1,0 +1,69 @@
+version: "3.9"
+
+services:
+  # ── AgentFlow API ────────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: agentflow:latest
+    container_name: agentflow-api
+    ports:
+      - "8000:8000"
+    environment:
+      - RUNTIME_MODE=mock
+      - CONFIG_PATH=/app/config.yaml
+      - OLLAMA_BASE_URL=http://ollama:11434/v1
+    volumes:
+      - agentflow-memory:/app/memory
+      - agentflow-traces:/app/traces
+      - agentflow-logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    depends_on:
+      ollama:
+        condition: service_started
+
+  # ── Ollama (optional — only needed for live mode) ────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: agentflow-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+    profiles:
+      - live  # only starts with: docker compose --profile live up
+
+  # ── Test runner ───────────────────────────────────────────────────────────────
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    image: agentflow:test
+    container_name: agentflow-test
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir pytest pytest-cov httpx fastapi &&
+             python -m pytest --import-mode=importlib -v --tb=short
+             --cov=. --cov-report=term-missing"
+    environment:
+      - RUNTIME_MODE=mock
+    volumes:
+      - .:/app
+    profiles:
+      - test  # only starts with: docker compose --profile test up
+
+volumes:
+  agentflow-memory:
+  agentflow-traces:
+  agentflow-logs:
+  ollama-models:

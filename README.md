@@ -1,6 +1,6 @@
 # AgentFlow
 
-[![Tests](https://github.com/YOUR_GITHUB/AgentFlow/workflows/Tests/badge.svg)](https://github.com/YOUR_GITHUB/AgentFlow/actions)
+[![Tests](https://github.com/Limo228-cpu/AgentFlow/workflows/Tests/badge.svg)](https://github.com/Limo228-cpu/AgentFlow/actions)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -67,7 +67,7 @@ User Request
 ### Install
 
 ```bash
-git clone https://github.com/YOUR_GITHUB/AgentFlow.git
+git clone https://github.com/Limo228-cpu/AgentFlow.git
 cd AgentFlow
 pip install -r requirements.txt
 ```

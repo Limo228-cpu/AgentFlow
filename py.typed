@@ -1,0 +1,29 @@
+"""
+Type stubs for improved IDE support and type checking.
+"""
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from agents.schemas import (
+        TaskRequest,
+        PlannerOutput,
+        ExecutorOutput,
+        VerificationResult,
+        MemoryState,
+        PipelineTrace,
+    )
+    from models.model_adapter import ModelAdapter
+    from rag.pipeline import RAGPipeline
+
+__all__ = [
+    "TaskRequest",
+    "PlannerOutput",
+    "ExecutorOutput",
+    "VerificationResult",
+    "MemoryState",
+    "PipelineTrace",
+    "ModelAdapter",
+    "RAGPipeline",
+]

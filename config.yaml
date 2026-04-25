@@ -1,0 +1,46 @@
+experiment:
+  name: "ml-agent-default"
+  seed: 42
+
+mode: "dev"
+
+model:
+  name: "llama3"
+  temperature: 0.7
+  max_tokens: 512
+
+rag:
+  enabled: true
+  top_k: 3
+  chunk_size: 300
+  overlap: 50
+  index_dir: "data/index"
+
+agents:
+  enabled: true
+  planner_enabled: true
+  executor_enabled: true
+  verifier_enabled: true
+  memory_enabled: true
+  max_steps: 5
+  retry_limit: 2
+  safety_mode: true
+
+api:
+  enabled: true
+  host: "127.0.0.1"
+  port: 8000
+
+ui:
+  enabled: true
+  theme: "default"
+
+evaluation:
+  enabled: true
+  output_dir: "evaluation/artifacts"
+  modes: ["baseline", "rag", "agentic", "mock", "replay"]
+
+runtime:
+  mode: "mock"
+  allow_mock: true
+  allow_replay: true
